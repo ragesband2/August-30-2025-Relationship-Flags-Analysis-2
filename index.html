@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Flags Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .clickable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .clickable:hover {
+            transform: scale(1.02);
+        }
+
+        /* Animation Classes */
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            33% { filter: hue-rotate(120deg); }
+            66% { filter: hue-rotate(240deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes glowEffect {
+            0%, 100% { 
+                box-shadow: 0 0 5px currentColor; 
+                color: inherit;
+            }
+            50% { 
+                box-shadow: 0 0 20px currentColor, 0 0 30px currentColor; 
+                color: #ffeb3b;
+            }
+        }
+
+        .animate-hue {
+            animation: hueShift 2s ease-in-out infinite;
+        }
+
+        .glow {
+            animation: glowEffect 2s ease-in-out infinite;
+        }
+
+        .color-cycle {
+            animation: colorCycle 2s ease-in-out infinite;
+        }
+
+        @keyframes colorCycle {
+            0% { color: #4caf50; }
+            25% { color: #2196f3; }
+            50% { color: #ff9800; }
+            75% { color: #e91e63; }
+            100% { color: #4caf50; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .section-title { font-size: 1.5em; }
+            th, td { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relationship Flags Analysis</h1>
+
+        <!-- Green Flags Section -->
+        <div class="section">
+            <h2 class="section-title">Green Flags</h2>
+            <div class="table-container">
+                <table id="greenFlagsTable">
+                    <thead>
+                        <tr>
+                            <th>Duration</th>
+                            <th>Description</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="clickable" data-text="3 Month Rule Move On">3 Month Rule Move On</span></td>
+                            <td><span class="clickable" data-text="Successfully moved on from past relationships within three months">Successfully moved on from past relationships within three months</span></td>
+                            <td><span class="clickable" data-text="90 points">90</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="clickable" data-text="4 Ber Months Of Santa Claus">4 Ber Months Of Santa Claus</span></td>
+                            <td><span class="clickable" data-text="Maintained healthy relationships during holiday seasons">Maintained healthy relationships during holiday seasons</span></td>
+                            <td><span class="clickable" data-text="120 points">120</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="clickable" data-text="1 Year Bagong Taon Bagong Ex Move On">1 Year Bagong Taon Bagong Ex Move On</span></td>
+                            <td><span class="clickable" data-text="Moved on completely from ex-partners by New Year">Moved on completely from ex-partners by New Year</span></td>
+                            <td><span class="clickable" data-text="365 points">365</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="clickable" data-text="10 Year Itch Para makalimutan sina ex">10 Year Itch Para makalimutan sina ex</span></td>
+                            <td><span class="clickable" data-text="Completely forgotten past relationships after a decade">Completely forgotten past relationships after a decade</span></td>
+                            <td><span class="clickable" data-text="3,650 points">3,650</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Red Flags Section -->
+        <div class="section">
+            <h2 class="section-title">Red Flags</h2>
+            <div class="table-container">
+                <table id="redFlagsTable">
+                    <thead>
+                        <tr>
+                            <th>Duration</th>
+                            <th>Description</th>
+                            <th>Risk Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="clickable" data-text="3 Month Rule = Hindi makamove on 90 exes na may third parties">3 Month Rule = Hindi makamove on 90 exes na may third parties</span></td>
+                            <td><span class="clickable" data-text="Unable to move on from 90 ex-partners who had third parties">Unable to move on from 90 ex-partners who had third parties</span></td>
+                            <td><span class="clickable" data-text="High risk indicator">High risk</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="clickable" data-text="4 Ghousting Ber Months Ni Santa nirape exes natin">4 Ghousting Ber Months Ni Santa nirape exes natin</span></td>
+                            <td><span class="clickable" data-text="Ex-partners ghosted during holiday months, causing emotional pain">Ex-partners ghosted during holiday months, causing emotional pain</span></td>
+                            <td><span class="clickable" data-text="Severe risk indicator">Severe risk</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="clickable" data-text="1 Year Bagong Taon Pero Hindi makamove on kayna ex">1 Year Bagong Taon Pero Hindi makamove on kayna ex</span></td>
+                            <td><span class="clickable" data-text="Still emotionally attached to ex after a full year, potentially hurting new relationships">Still emotionally attached to ex after a full year, potentially hurting new relationships</span></td>
+                            <td><span class="clickable" data-text="Critical risk indicator">Critical risk</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="clickable" data-text="7-10 Year Itch marriage = 3,650 red flags">7-10 Year Itch marriage = 3,650 red flags</span></td>
+                            <td><span class="clickable" data-text="Marital issues emerging after 7-10 years, indicating deep-seated problems">Marital issues emerging after 7-10 years, indicating deep-seated problems</span></td>
+                            <td><span class="clickable" data-text="Extreme risk indicator">Extreme risk</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+
+        // Function to speak text
+        function speakText(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            synth.speak(utterance);
+        }
+
+        // Add click event listeners to all clickable elements
+        document.querySelectorAll('.clickable').forEach(element => {
+            element.addEventListener('click', function() {
+                const text = this.getAttribute('data-text');
+                
+                // Apply visual effects
+                this.classList.add('animate-hue', 'glow', 'color-cycle');
+                
+                // Speak the text
+                speakText(text);
+                
+                // Remove effects after 2 seconds
+                setTimeout(() => {
+                    this.classList.remove('animate-hue', 'glow', 'color-cycle');
+                }, 2000);
+            });
+        });
+
+        // Add hover effects for better UX
+        document.querySelectorAll('.clickable').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
